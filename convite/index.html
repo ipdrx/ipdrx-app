@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="google" content="notranslate">
+<title>Criar minha senha · Martelinho Pro</title>
+<!-- CONVITE DO FUNCIONÁRIO (Plano Equipe, 30/11/2026): o link do e-mail traz o código depois do "#"
+     (o "#" não vai para o servidor do site). A página mostra o e-mail e grava a senha pela função "equipe". -->
+<style>
+:root{--bg:#0b0b0c;--card:#16161a;--line:#2a2a31;--txt:#f2f2f2;--sub:#a8a8b3;--gold:#F5B800;--ok:#2ecc71;--err:#ff5a5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:480px;margin:0 auto;padding:28px 16px 48px}
+.logo img{height:30px;width:auto}
+h1{font-size:25px;margin:22px 0 6px}
+p.sub{color:var(--sub);margin:0 0 16px}
+.email{background:#101014;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--gold);font-weight:700;word-break:break-all}
+label{display:block;font-size:14px;color:var(--sub);margin:14px 0 6px}
+.campo{position:relative}
+input{width:100%;padding:14px 48px 14px 14px;border-radius:12px;border:1px solid var(--line);background:#101014;color:var(--txt);font-size:16px}
+input:focus{outline:2px solid var(--gold);border-color:transparent}
+.olho{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:18px;cursor:pointer;padding:6px;color:var(--sub)}
+.btn{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;background:var(--gold);color:#141000;font-weight:800;font-size:17px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.esc{background:#2a2a31;color:var(--txt);margin-top:10px}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px}
+.msg.err{background:rgba(255,90,90,.12);color:var(--err)}
+.ok{background:rgba(46,204,113,.12);color:var(--ok);border-radius:12px;padding:14px;margin:16px 0}
+.passos{color:var(--sub);font-size:14px;line-height:1.6;margin-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><img src="https://ipdrx.com.br/img/ipdrx-logo-branca.png" alt="IPDRX"></div>
+
+  <div id="carregando"><p class="sub" style="margin-top:24px">Abrindo o seu convite…</p></div>
+
+  <form id="form" hidden>
+    <h1>Criar minha senha</h1>
+    <p class="sub" id="ola">Você foi convidado para a equipe de uma loja no Martelinho Pro.</p>
+    <label>Seu e-mail de acesso</label>
+    <div class="email" id="email"></div>
+    <label for="s1">Senha nova (mínimo 8 caracteres)</label>
+    <div class="campo"><input id="s1" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><button type="button" class="olho" data-alvo="s1" aria-label="Mostrar senha">👁️</button></div>
+    <label for="s2">Repita a senha</label>
+    <div class="campo"><input id="s2" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><button type="button" class="olho" data-alvo="s2" aria-label="Mostrar senha">👁️</button></div>
+    <button class="btn" id="salvar" type="submit">Salvar minha senha</button>
+    <div class="msg err" id="erro" hidden></div>
+  </form>
+
+  <div id="pronto" hidden>
+    <h1>Pronto! ✅</h1>
+    <div class="ok">Sua senha foi criada.</div>
+    <div class="passos">Agora baixe o app, toque em <b>Entrar</b> e use o e-mail <b id="email2" style="color:var(--gold)"></b> com a senha que você acabou de criar.</div>
+    <a class="btn" href="https://apps.apple.com/app/martelinho-pro-ipdrx/id6832973212">Baixar no iPhone</a>
+    <a class="btn esc" href="https://play.google.com/store/apps/details?id=com.ipdrx.martelinhopro">Baixar no Android</a>
+  </div>
+
+  <div id="invalido" hidden>
+    <h1>Convite não encontrado</h1>
+    <div class="msg err" id="motivo">Link de convite inválido ou já usado.</div>
+    <p class="passos">Peça para o dono da loja mandar um convite novo. Se você já criou a sua senha, é só abrir o app e entrar com o seu e-mail.</p>
+  </div>
+</div>
+<script>
+const FN = "https://vakoammvzbybptukvqnr.supabase.co/functions/v1/equipe";
+const $ = (id) => document.getElementById(id);
+const codigo = (location.hash || "").replace(/^#/, "").replace(/[^a-f0-9]/g, "");
+// tira o código da barra de endereço (não fica no histórico do navegador)
+try { history.replaceState(null, "", location.pathname); } catch (e) {}
+async function chamar(corpo) {
+  const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.erro) throw new Error(j.erro || "Não deu certo agora. Tente de novo.");
+  return j;
+}
+function invalido(m) { $("carregando").hidden = true; $("form").hidden = true; $("invalido").hidden = false; $("motivo").textContent = m; }
+document.querySelectorAll(".olho").forEach(b => b.onclick = () => { const i = $(b.dataset.alvo); i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "👁️" : "🙈"; });
+(async () => {
+  if (codigo.length !== 64) return invalido("Link de convite incompleto. Abra de novo pelo botão do e-mail.");
+  try {
+    const j = await chamar({ acao: "ver_convite", codigo });
+    $("email").textContent = j.email; $("email2").textContent = j.email;
+    if (j.nome) $("ola").textContent = "Olá, " + String(j.nome).split(" ")[0] + "! Você foi convidado para a equipe de uma loja no Martelinho Pro.";
+    $("carregando").hidden = true; $("form").hidden = false; $("s1").focus();
+  } catch (e) { invalido(e.message); }
+})();
+$("form").onsubmit = async (ev) => {
+  ev.preventDefault(); $("erro").hidden = true;
+  const s1 = $("s1").value, s2 = $("s2").value;
+  if (s1.length < 8) { $("erro").textContent = "A senha precisa ter pelo menos 8 caracteres."; $("erro").hidden = false; return; }
+  if (s1 !== s2) { $("erro").textContent = "As duas senhas não estão iguais."; $("erro").hidden = false; return; }
+  $("salvar").disabled = true; $("salvar").textContent = "Salvando…";
+  try {
+    await chamar({ acao: "aceitar", codigo, senha: s1 });
+    $("form").hidden = true; $("pronto").hidden = false;
+  } catch (e) { $("erro").textContent = e.message; $("erro").hidden = false; }
+  finally { $("salvar").disabled = false; $("salvar").textContent = "Salvar minha senha"; }
+};
+</script>
+</body>
+</html>
