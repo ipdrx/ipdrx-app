@@ -1110,7 +1110,9 @@ __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{v
 .pcCol>.card:last-child{flex:1 1 auto}
 .pcCol{display:flex;flex-direction:column;gap:14px;min-width:0}
 /* patrocinadores na Caixa (Ney, 14/11): em destaque, mas sem tomar a coluna inteira */
-#caixa .spCar{aspect-ratio:16/7;flex:0 0 auto;max-height:240px}
+#caixa .spCar{aspect-ratio:3/1;flex:0 0 auto;width:100%;height:auto}
+/* 01/12: banner com imagem (1200x400) aparece inteiro, sem cortar */
+#caixa .spSl img{object-fit:contain}
 #caixa .spSl{padding:20px 24px;gap:20px;font-size:17px}
 #caixa .spLg{width:88px;height:88px;font-size:30px;border-radius:16px}
 .pcCol>.card:has(#cxList){flex:1 1 auto}
