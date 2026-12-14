@@ -1128,7 +1128,7 @@ __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{v
 @media(min-width:3000px){:root{--z:2.1}}
 </style><script>document.addEventListener("DOMContentLoaded",function(){try{
 var $=function(i){return document.getElementById(i)},w=document.querySelector("#caixa>.wrap"),sp=$("spCar");
-var cols=[[$("cxIn").closest(".stats"),$("cxBal").closest(".card"),$("cxType").closest(".card")],[sp.previousElementSibling,sp,$("spMsg"),$("cxReport"),$("cpOpen"),$("cpCard")],[$("cxList").closest(".card")]];
+var cols=[[$("cxIn").closest(".stats"),$("cxBal").closest(".card"),$("cxType").closest(".card"),$("cxChartCard")],[sp.previousElementSibling,sp,$("spMsg"),$("cxReport"),$("cpOpen"),$("cpCard")],[$("cxList").closest(".card")]];
 var g=document.createElement("div");g.className="pcCols";w.insertBefore(g,cols[0][0]);
 cols.forEach(function(l){var d=document.createElement("div");d.className="pcCol";l.forEach(function(e){if(e)d.appendChild(e)});g.appendChild(d)});
 }catch(e){}});
